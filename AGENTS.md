@@ -22,20 +22,16 @@
 - `make hooks_install`: install pre-commit hook.
 
 ## Coding Style & Naming Conventions
-- Go version is `1.23`; always run `gofmt` before pushing.
-- Follow standard Go naming: package names lowercase, exported identifiers `PascalCase`, internals `camelCase`.
+- Go version comes from `go.mod`; run `make fmt` (gofmt) before pushing.
 - Keep domain logic in `internal/domain` and dependency boundaries via `internal/ports`.
-- Prefer small, focused functions and explicit config defaults close to CLI/pipeline construction.
+- Keep config defaults close to CLI/pipeline construction.
 
 ## Testing Guidelines
-- Place unit tests next to code in `*_test.go` files; keep them fast and deterministic.
-- Use table-driven tests where practical (especially for domain scoring/subtitle logic).
 - Keep external dependencies (network, ffmpeg, whisper, OpenRouter) in integration tests under `internal/itest`.
 - Minimum check before PR: `make test`. If pipeline/adapters changed, also run `make itest`.
 
 ## Commit & Pull Request Guidelines
 - Match existing commit style: `scope: concise description` (examples: `docs: ...`, `itest: ...`, `config: ...`).
-- Keep commits single-purpose and readable.
 - PRs should include: change summary, rationale, test commands run, and output impact (for example `out/manifest.json` behavior changes).
 
 ## Security & Configuration Tips
